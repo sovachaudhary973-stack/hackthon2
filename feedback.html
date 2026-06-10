@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feedback Form</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:Arial, sans-serif;
+    }
+
+    body{
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        min-height:100vh;
+        background:linear-gradient(135deg,#4facfe,#00f2fe);
+    }
+
+    .container{
+        width:400px;
+        background:white;
+        padding:25px;
+        border-radius:12px;
+        box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    h2{
+        text-align:center;
+        margin-bottom:20px;
+        color:#333;
+    }
+
+    label{
+        display:block;
+        margin-top:10px;
+        font-weight:bold;
+        color:#444;
+    }
+
+    input,
+    textarea{
+        width:100%;
+        padding:10px;
+        margin-top:5px;
+        border:1px solid #ccc;
+        border-radius:5px;
+        outline:none;
+        transition:0.3s;
+    }
+
+    input:focus,
+    textarea:focus{
+        border-color:#4facfe;
+        box-shadow:0 0 5px rgba(79,172,254,0.5);
+    }
+
+    textarea{
+        resize:none;
+    }
+
+    button{
+        width:100%;
+        padding:12px;
+        margin-top:15px;
+        background:#4facfe;
+        color:white;
+        border:none;
+        border-radius:5px;
+        cursor:pointer;
+        font-size:16px;
+        transition:0.3s;
+    }
+
+    button:hover{
+        background:#008cff;
+    }
+
+    .message{
+        margin-top:10px;
+        text-align:center;
+        font-weight:bold;
+    }
+
+    .success{
+        color:green;
+    }
+
+    .error{
+        color:red;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Feedback Form</h2>
+
+    <form id="feedbackForm">
+        <label for="fname">First Name</label>
+        <input type="text" id="fname">
+
+        <label for="lname">Last Name</label>
+        <input type="text" id="lname">
+
+        <label for="email">Email</label>
+        <input type="email" id="email">
+
+        <label for="feedback">Feedback</label>
+        <textarea id="feedback" rows="4"></textarea>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <p id="message" class="message"></p>
+</div>
+
+<script>
+document.getElementById("feedbackForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    let fname = document.getElementById("fname").value.trim();
+    let lname = document.getElementById("lname").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let feedback = document.getElementById("feedback").value.trim();
+
+    let message = document.getElementById("message");
+
+    if(fname === "" || lname === "" || email === "" || feedback === ""){
+        message.textContent = "Please fill in all fields!";
+        message.className = "message error";
+        return;
+    }
+
+    message.textContent = "Feedback submitted successfully!";
+    message.className = "message success";
+
+    document.getElementById("feedbackForm").reset();
+});
+</script>
+
+</body>
+</html>
